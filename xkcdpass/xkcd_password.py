@@ -171,8 +171,7 @@ def verbose_reports(wordlist, options):
     else:
         length = len(wordlist)
         numwords = options.numwords
-
-    bits = math.log(length, 2)
+        bits = math.log(length, 2)
 
     print("With the current options, your word list contains {0} words."
           .format(length))
