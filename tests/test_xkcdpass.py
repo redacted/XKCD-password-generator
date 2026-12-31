@@ -41,6 +41,15 @@ class XkcdPasswordTests(unittest.TestCase):
             acrostic=word)
         self.assertEqual("".join(map(lambda x: x[0], result.split())), word)
 
+    def test_acrostic_entropy(self):
+        # Two words start with "a" and one with "b", so the acrostic
+        # "ab" has log2(2) + log2(1) = 1 bit of entropy in total.
+        options = argparse.Namespace(acrostic="ab", numwords=2)
+        with mock.patch.object(sys, 'stdout', new_callable=io.StringIO) as out:
+            xkcd_password.verbose_reports(
+                ["apple", "avocado", "banana"], options)
+        self.assertIn("roughly 1 (0.50 * 2) bits", out.getvalue())
+
     def test_delim(self):
         tdelim = "_"
         result = xkcd_password.generate_xkcdpassword(
