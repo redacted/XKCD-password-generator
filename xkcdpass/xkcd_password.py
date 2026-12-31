@@ -161,14 +161,17 @@ def verbose_reports(wordlist, options):
     if options.acrostic:
         worddict = wordlist_to_worddict(wordlist)
         numwords = len(options.acrostic)
-        length = 0
-        for char in options.acrostic:
-            length += len(worddict.get(char, []))
+        counts = [len(worddict.get(char, [])) for char in options.acrostic]
+        length = sum(counts)
+        # Each acrostic letter restricts its word to the words starting
+        # with that letter, so the entropy is the sum of log2(count) over
+        # the letters, not numwords * log2(sum of counts).
+        total_bits = sum(math.log(count, 2) for count in counts if count)
+        bits = total_bits / numwords if numwords else 0
     else:
         length = len(wordlist)
         numwords = options.numwords
-
-    bits = math.log(length, 2)
+        bits = math.log(length, 2)
 
     print("With the current options, your word list contains {0} words."
           .format(length))
